@@ -41,21 +41,23 @@ SARIMA_ORDER          = (1, 0, 1)
 SARIMA_SEASONAL_ORDER = (1, 1, 1, INTERVALS_PER_DAY)  # daily seasonality s=144
 
 # ── LSTM ─────────────────────────────────────────────────────────────────────
-LSTM_HIDDEN  = 128
-LSTM_LAYERS  = 2
-LSTM_DROPOUT = 0.2
-LSTM_LR      = 1e-3
-LSTM_EPOCHS  = 50
-LSTM_BATCH   = 64
+LSTM_HIDDEN   = 128
+LSTM_LAYERS   = 2
+LSTM_DROPOUT  = 0.2
+LSTM_LR       = 1e-3
+LSTM_EPOCHS   = 50
+LSTM_BATCH    = 64
+LSTM_PATIENCE = 10   # more patience → fewer premature stops
 
 # ── Transformer ──────────────────────────────────────────────────────────────
-TF_D_MODEL   = 64
-TF_NHEAD     = 4
-TF_LAYERS    = 2
-TF_DROPOUT   = 0.1
-TF_LR        = 1e-3
-TF_EPOCHS    = 50
-TF_BATCH     = 64
+TF_D_MODEL    = 128  # wider → more capacity for complex temporal patterns
+TF_NHEAD      = 4
+TF_LAYERS     = 2
+TF_DROPOUT    = 0.1
+TF_LR         = 5e-4  # slightly lower LR → smoother convergence
+TF_EPOCHS     = 50
+TF_BATCH      = 64
+TF_PATIENCE   = 10
 
 # ── Reproducibility ───────────────────────────────────────────────────────────
 RANDOM_SEED = 42
